@@ -65,7 +65,9 @@ export type MatrixColorTheme =
   | "eva"
   | "divergence"
   | "aurora"
-  | "transparent";
+  | "transparent"
+  | "frosted"
+  | "liquid";
 
 export const MATRIX_COLOR_THEMES: readonly MatrixColorTheme[] = [
   "default",
@@ -73,6 +75,8 @@ export const MATRIX_COLOR_THEMES: readonly MatrixColorTheme[] = [
   "divergence",
   "aurora",
   "transparent",
+  "frosted",
+  "liquid",
 ] as const;
 
 export const PALETTE_STORAGE_KEY = "komaritheme:palette";
@@ -341,6 +345,78 @@ export const STATUS_BAR_PRESETS: readonly StatusBarPreset[] = [
     // 全透明配色复用云雾抹茶的数据色谱：流量谱、延迟阶梯、丢包色与指标色
     // 与 aurora 完全一致，只有表面（surface）全部透明，见 tokens.css 的
     // [data-palette="transparent"] 覆写与 styles/transparent.css。
+    colors: { start: "#b4f475", mid: "#82dd2d", high: "#4f8f1c", end: "#234c0e" },
+    latencyColors: {
+      excellent: "#82dd2d",
+      good: "#68bb1e",
+      moderate: "#4f8f1c",
+      elevated: "#386c14",
+      critical: "#234c0e",
+    },
+    lossColors: {
+      zero: "#82dd2d",
+      loss: "#dce5da",
+      low: "#dce5da",
+      medium: "#dce5da",
+      high: "#dce5da",
+    },
+    metricColors: {
+      cpu: "#82dd2d",
+      memory: "#82dd2d",
+      disk: "#82dd2d",
+      load: "#82dd2d",
+      swap: "#82dd2d",
+      speedIdle: "#82dd2d",
+      speedLow: "#68bb1e",
+      speedHigh: "#4f8f1c",
+      speedMax: "#234c0e",
+      trafficUp: "#82dd2d",
+      trafficDown: "#4f8f1c",
+    },
+  },
+  {
+    id: "frosted",
+    name: "磨砂 (云雾抹茶色谱 · 半透明磨砂玻璃，壁纸柔焦透出)",
+    enablePingLossHatch: true,
+    // 磨砂配色同样复用云雾抹茶的数据色谱；与全透明的区别只在表面：
+    // 半透明底 + backdrop-filter 模糊，见 tokens.css 的
+    // [data-palette="frosted"] 覆写与 styles/frosted.css。
+    colors: { start: "#b4f475", mid: "#82dd2d", high: "#4f8f1c", end: "#234c0e" },
+    latencyColors: {
+      excellent: "#82dd2d",
+      good: "#68bb1e",
+      moderate: "#4f8f1c",
+      elevated: "#386c14",
+      critical: "#234c0e",
+    },
+    lossColors: {
+      zero: "#82dd2d",
+      loss: "#dce5da",
+      low: "#dce5da",
+      medium: "#dce5da",
+      high: "#dce5da",
+    },
+    metricColors: {
+      cpu: "#82dd2d",
+      memory: "#82dd2d",
+      disk: "#82dd2d",
+      load: "#82dd2d",
+      swap: "#82dd2d",
+      speedIdle: "#82dd2d",
+      speedLow: "#68bb1e",
+      speedHigh: "#4f8f1c",
+      speedMax: "#234c0e",
+      trafficUp: "#82dd2d",
+      trafficDown: "#4f8f1c",
+    },
+  },
+  {
+    id: "liquid",
+    name: "液态 (云雾抹茶色谱 · 液态玻璃，顶部高光 + 内发光)",
+    enablePingLossHatch: true,
+    // 液态配色同样复用云雾抹茶的数据色谱；与磨砂的区别只在表面质感：
+    // 更透的底 + 更强的模糊与饱和 + 顶部镜面高光，见 tokens.css 的
+    // [data-palette="liquid"] 覆写与 styles/liquid.css。
     colors: { start: "#b4f475", mid: "#82dd2d", high: "#4f8f1c", end: "#234c0e" },
     latencyColors: {
       excellent: "#82dd2d",

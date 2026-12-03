@@ -12,6 +12,10 @@
 @import "./numeric.css";
 /* 全透明配色覆写层：必须最后引入，只在 data-palette="transparent" 时生效 */
 @import "./transparent.css";
+/* 磨砂配色覆写层：只在 data-palette="frosted" 时生效 */
+@import "./frosted.css";
+/* 液态配色覆写层：只在 data-palette="liquid" 时生效 */
+@import "./liquid.css";
 
 @theme {
   /* 主字体：macOS 优先走系统字体（San Francisco + 苹方），Inter 只作

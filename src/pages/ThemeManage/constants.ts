@@ -71,6 +71,32 @@ export const COLOR_THEME_OPTIONS: ColorThemeOption[] = [
     ],
     badgeClass: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-500/30",
   },
+  {
+    id: "frosted",
+    label: "磨砂",
+    badge: "FROST",
+    desc: "半透明磨砂玻璃：壁纸柔焦透出，文字依旧纯白清晰；建议搭配深色外观使用",
+    colors: [
+      "rgba(255, 255, 255, 0.55)",
+      "#82dd2d",
+      "#58a021",
+      "#dce5da repeating-linear-gradient(135deg, rgba(100, 125, 95, 0.4) 0, rgba(100, 125, 95, 0.4) 1px, transparent 1px, transparent 2.5px)",
+    ],
+    badgeClass: "bg-sky-500/15 text-sky-600 dark:text-sky-300 border-sky-500/30",
+  },
+  {
+    id: "liquid",
+    label: "液态",
+    badge: "LIQUID",
+    desc: "液态玻璃：透镜面 + 顶部镜面高光与内发光，圆润透亮；建议搭配深色外观使用",
+    colors: [
+      "linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.25))",
+      "#82dd2d",
+      "#58a021",
+      "#dce5da repeating-linear-gradient(135deg, rgba(100, 125, 95, 0.4) 0, rgba(100, 125, 95, 0.4) 1px, transparent 1px, transparent 2.5px)",
+    ],
+    badgeClass: "bg-teal-500/15 text-teal-600 dark:text-teal-300 border-teal-500/30",
+  },
 ];
 
 export const BOOT_EFFECT_OPTIONS: BootEffectOption[] = [

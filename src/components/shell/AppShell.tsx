@@ -66,10 +66,11 @@ export function AppShell() {
     }
   }, [themeSettings.matrixColorTheme, activePalette]);
 
-  // 全透明配色需要知道 body 上是否真的有背景图（后端 appearance 设置 /
-  // BACKGROUND_IMAGE 注入的 body 背景图由 Worker/构建产物写进页面，不经过主题代码）：
-  // 有图 → html[data-backdrop="image"]；无图 → html[data-backdrop="none"]，
-  // transparent.css 在无图时用 body::before 补一道渐变兜底，保证透明卡片可读。
+  // 全透明 / 磨砂 / 液态配色需要知道 body 上是否真的有背景图（后端 appearance
+  // 设置 / BACKGROUND_IMAGE 注入的 body 背景图由 Worker/构建产物写进页面，
+  // 不经过主题代码）：有图 → html[data-backdrop="image"]；无图 →
+  // html[data-backdrop="none"]，各配色的覆写层在无图时用 body::before 补一道
+  // 渐变兜底，保证卡片可读。
   useEffect(() => {
     if (typeof document === "undefined") return;
     const updateBackdrop = () => {

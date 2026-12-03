@@ -1,0 +1,280 @@
+/* ==========================================================================
+   磨砂配色（data-palette="frosted"）专用覆写层
+   --------------------------------------------------------------------------
+   本文件只在「磨砂」配色激活时生效（由 AppShell 写在 <html> 与应用根节点
+   上的 data-palette="frosted" 触发），其它配色完全不受影响。
+
+   设计原则（与 tokens.css 的 [data-palette="frosted"] token 块配合）：
+   1. 表面是一层半透明底（token --surface / --surface-elev，浅色白底、
+      深色深底）+ backdrop-filter 模糊 + 饱和度提升：壁纸在卡片后柔焦
+      透出，文字区仍有底色兜底，比全透明更易读。
+   2. 写死 hex / rgba 背景的选择器（node-card、hero、stat 卡等）在这里
+      统一改成半透明底 + 同款模糊；行内样式用 !important 盖掉。
+   3. 可读性与全透明同款：文字靠 --text-shadow（深色外观深色阴影 /
+      浅色外观浅色光晕），深色外观文字一律纯白。
+   4. 背景图本身不由主题写死：来自后端 appearance 设置 / BACKGROUND_IMAGE
+      注入的 body 背景图；AppShell 会把有无背景图写进
+      html[data-backdrop="image"|"none"]，无图时 body::before 补一道深色
+      渐变兜底（磨砂糊在渐变上同样成立）。
+   5. backdrop-filter 会为后代绝对定位元素建立包含块，卡片内部的绝对
+      定位子元素仍以卡片自身为基准，不影响现有布局（已通过渲染验证）。
+   ========================================================================== */
+
+/* ---- 1. 压掉 usePreferences 写在 html / body / 顶栏的行内实色背景 ---- */
+/* 注意：html / body 只改 background-color，绝不用 background 简写，
+   否则会把后端注入的 body 背景图（background-image）一并清掉。 */
+html[data-palette="frosted"],
+html[data-palette="frosted"] body {
+  background-color: var(--surface-bg) !important;
+}
+
+html[data-palette="frosted"] .mao-top-nav-bar {
+  background: var(--surface-bg) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-bottom-color: var(--hairline);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ---- 2. 无背景图时的兜底渐变（body::before 固定铺底，不占任何表面） ---- */
+/* 深色外观：深蓝紫夜色渐变，与示例壁纸色调一致，浅色字 + 深色阴影可读 */
+html[data-palette="frosted"][data-backdrop="none"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #232748 0%, #171a2e 48%, #101223 100%);
+}
+
+/* 浅色外观：浅灰渐变，配深色字 + 浅色光晕 */
+html[data-appearance="light"][data-palette="frosted"][data-backdrop="none"] body::before {
+  background:
+    radial-gradient(120% 90% at 50% 0%, #eceef3 0%, #dfe2ea 55%, #cfd3de 100%);
+}
+
+/* ---- 3. 文字阴影：继承到应用根节点下的全部文字（与全透明同款） ---- */
+[data-palette="frosted"] {
+  text-shadow: var(--text-shadow);
+}
+
+/* 数字（大号指标值）用更强的阴影，压住柔焦后仍偏亮的霓虹区 */
+[data-palette="frosted"] :is(.mao-stat-value, .mao-hero-value, .node-metric-value) {
+  text-shadow: var(--text-shadow-strong);
+}
+
+/* 小号次级读数（流量余量、磁盘/内存数值等）同样用更强阴影 */
+[data-palette="frosted"] :is(
+  .server-card-meta-value,
+  .traffic-quota-remain,
+  .traffic-quota-usage,
+  .compact-node-health-value,
+  .compact-node-info-row-value,
+  .mini-node-health-value,
+  .mao-stat-caption,
+  .mao-stat-label
+) {
+  text-shadow: var(--text-shadow-strong);
+}
+
+/* 指标小卡 10px 副行在磨砂模式下加粗半档 */
+[data-palette="frosted"] .mao-stat-caption {
+  font-weight: 600;
+}
+
+/* 渐变裁切文字（开屏动效的流光字）本身 color: transparent，阴影会从字形里
+   透出来糊掉渐变，这里关掉；这类文字只在动效期间出现，不影响常驻可读性。 */
+[data-palette="frosted"] :is(
+  .dia-text-reveal-once,
+  .dia-text-reveal-repeat,
+  .aurora-text-layer-animated
+) {
+  text-shadow: none;
+}
+
+/* ---- 4. 写死背景的表面：半透明底 + 磨砂模糊（只留边框与圆角） ---- */
+/* 顶部导航栏（home.css 写死 #f4f5f7 / #09090b）——见 §1，已处理 */
+
+/* 首页 hero 总览容器（深色写死 #121214；浅色走 token 已半透明） */
+[data-palette="frosted"] .mao-dashboard-hero {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* 指标小卡（浅色 rgba 白 / 深色 #1c1c1f，hover 亦然） */
+[data-palette="frosted"] .mao-stat-card,
+[data-palette="frosted"] .mao-stat-card:hover {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* 流量进度容器与分段条（深色 #1c1c1f / #141416，浅色 #f9fafb） */
+[data-palette="frosted"] .mao-progress-container,
+[data-palette="frosted"] .mao-progress-section {
+  background: var(--surface-sunken) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: none;
+}
+
+/* 服务器大卡 / 紧凑卡 / 迷你卡（含 hover 与离线态写死的 #ffffff / #1c1c1f /
+   #27272a / #f9fafb / #141416），离线态只保留灰度 + 透明度 */
+[data-palette="frosted"] :is(
+  .server-card,
+  .compact-node-card,
+  .mini-node-card
+),
+[data-palette="frosted"] :is(
+  .server-card,
+  .compact-node-card,
+  .mini-node-card
+):hover,
+[data-palette="frosted"] :is(
+  .server-card.is-offline,
+  .compact-node-card.is-offline,
+  .mini-node-card.is-offline
+) {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* 服务器集群整区（深色写死 #121214；浅色走 token 已半透明） */
+[data-palette="frosted"] .mao-cluster-card {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* 双层底座模板（layered，当前默认卡片模板）：底座、顶层悬浮卡、延迟块、
+   紧凑卡健康项 / 信息条、迷你卡健康项——浅色 0.35~0.7 白、深色 0.78~0.9
+   的磨砂底与渐变底全部换成磨砂 token 底 + 同款模糊；顶层悬浮卡用
+   --surface-elev 提亮半档，与底座拉开层次 */
+[data-palette="frosted"] :is(
+  .server-card.is-layered,
+  .compact-node-card.is-layered,
+  .mini-node-card.is-layered
+),
+[data-palette="frosted"] :is(
+  .server-card.is-layered,
+  .compact-node-card.is-layered,
+  .mini-node-card.is-layered
+):hover,
+[data-palette="frosted"] :is(
+  .server-card.is-layered .server-health-block,
+  .compact-node-card.is-layered .compact-node-health-item,
+  .compact-node-card.is-layered .compact-node-info-strip,
+  .mini-node-card.is-layered .mini-node-health-item
+) {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+[data-palette="frosted"] :is(
+  .server-card.is-layered .server-card-layered-top,
+  .compact-node-card.is-layered .server-card-layered-top,
+  .mini-node-card.is-layered .server-card-layered-top
+),
+[data-palette="frosted"] :is(
+  .server-card.is-layered .server-card-layered-top,
+  .compact-node-card.is-layered .server-card-layered-top,
+  .mini-node-card.is-layered .server-card-layered-top
+):hover {
+  background: var(--surface-elev) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* 总览区实时小图卡（浅色 #f9fafb / #ffffff，深色 3.5% 白） */
+[data-palette="frosted"] :is(
+  .mao-realtime-chart-card,
+  .mao-network-section .mao-realtime-chart-card
+) {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* 排序弹窗（浅色 var(--surface-card, #ffffff) / 深色 #18181b） */
+[data-palette="frosted"] .home-sort-modal {
+  background: var(--surface-elev) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+}
+
+/* 列表视图 layered 容器 / 表格 / 表头 / 行 hover / 离线行
+   （浅色 rgba 白 0.35~0.55、深色 rgba 0.78~0.85 的磨砂底全部换成磨砂 token 底） */
+[data-palette="frosted"] :is(
+  .node-list-container.is-layered,
+  .node-list.is-layered,
+  .node-list.is-layered .node-list-head,
+  .node-list.is-layered .node-list-row:not(.node-list-head):hover,
+  .node-list.is-layered .node-list-row.is-offline
+) {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: none;
+}
+
+/* 费用抽屉排序 tab 选中态（浅色 #ffffff→#f4f4f5、深色 #18181b→#111113 的
+   写死渐变底换成磨砂底；文字改回主题主色，否则深色字在深色壁纸上不可读） */
+[data-palette="frosted"] .cost-summary-sort-tab[data-active="true"] {
+  background: var(--surface-elev) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  color: var(--text-primary);
+}
+
+/* 主题管理设置卡片：浅色模式写死的 #ffffff / #f8fafc 底色换成磨砂底，
+   选中态只保留强调色边框 + 光晕，不再用强调色 tint 填充 */
+[data-palette="frosted"] :is(
+  .setting-color-theme-card,
+  .setting-spectrum-preset-card,
+  .setting-brand-icon-card,
+  .setting-mode-card
+),
+[data-palette="frosted"] :is(
+  .setting-color-theme-card,
+  .setting-spectrum-preset-card,
+  .setting-brand-icon-card,
+  .setting-mode-card
+)[data-active="true"] {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* 设置页 Tab 选中态的强调色 tint 填充同样换成磨砂底，保留边框 */
+[data-palette="frosted"] .theme-tab[data-active="true"] {
+  background: var(--surface) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* ---- 5. 状态圆点：数据色不变，加一圈深色描边，压住亮色背景 ---- */
+[data-palette="frosted"] :is(
+  .instance-switcher-dot,
+  [class*="status-dot"]
+) {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- 6. 骨架屏占位块：token 已半透明，这里只去掉残留的硬阴影 ---- */
+[data-palette="frosted"] .home-skeleton-container [class*="shadow"] {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
