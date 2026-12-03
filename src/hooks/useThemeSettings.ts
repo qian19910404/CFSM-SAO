@@ -136,7 +136,7 @@ export function useThemeSettings(): ThemeSettingsState {
     );
     let overrideClusterMode: "classic" | "nodes" | undefined;
     let overrideClusterFlip: boolean | undefined;
-    let overridePalette: "default" | "eva" | "divergence" | "aurora" | undefined;
+    let overridePalette: "default" | "eva" | "divergence" | "aurora" | "transparent" | undefined;
     if (typeof window !== "undefined") {
       const searchParams = new URLSearchParams(window.location.search);
       const clusterParam = searchParams.get("cluster");
@@ -159,7 +159,8 @@ export function useThemeSettings(): ThemeSettingsState {
         paletteParam === "divergence" ||
         paletteParam === "eva" ||
         paletteParam === "default" ||
-        paletteParam === "aurora"
+        paletteParam === "aurora" ||
+        paletteParam === "transparent"
       ) {
         overridePalette = paletteParam;
       }

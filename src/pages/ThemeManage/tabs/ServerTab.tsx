@@ -608,7 +608,7 @@ export function ServerTab({
                         className={clsx(
                           "text-xs font-semibold truncate",
                           isSelected
-                            ? preset.id === "aurora"
+                            ? preset.id === "aurora" || preset.id === "transparent"
                               ? "text-[#58a021] dark:text-[#82dd2d]"
                               : preset.id === "divergence"
                                 ? "text-[#ea580c] dark:text-[#ff7700]"

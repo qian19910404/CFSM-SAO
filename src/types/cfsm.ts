@@ -497,7 +497,8 @@ export type MatrixColorTheme =
   | "default"
   | "eva"
   | "divergence"
-  | "aurora";
+  | "aurora"
+  | "transparent";
 
 /** 方格矩阵开屏动效形式：laser-scan (激光横扫)、digital-rain (数码流雨) */
 export type MatrixBootEffect =

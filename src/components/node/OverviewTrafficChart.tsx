@@ -134,6 +134,7 @@ export function getTrafficChartThemeStyles(
       };
 
     case "aurora":
+    case "transparent": // 全透明复用云雾抹茶色谱
       return {
         // 上行：取自方格矩阵中载绿（青柠中绿），上下行拉开明度与深浅层次
         up: isDark

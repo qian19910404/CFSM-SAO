@@ -10,13 +10,21 @@
 @import "./site-footer.css";
 @import "./os-logo.css";
 @import "./numeric.css";
+/* 全透明配色覆写层：必须最后引入，只在 data-palette="transparent" 时生效 */
+@import "./transparent.css";
 
 @theme {
+  /* 主字体：macOS 优先走系统字体（San Francisco + 苹方），Inter 只作
+     非 Apple 设备的回退。PingFang SC 须排在其它中文字体之前。 */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Inter",
-    system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB",
+    "Inter Variable", "Inter",
+    "Helvetica Neue", "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
-  --font-numeric: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-numeric:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {

@@ -64,13 +64,15 @@ export type MatrixColorTheme =
   | "default"
   | "eva"
   | "divergence"
-  | "aurora";
+  | "aurora"
+  | "transparent";
 
 export const MATRIX_COLOR_THEMES: readonly MatrixColorTheme[] = [
   "default",
   "eva",
   "divergence",
   "aurora",
+  "transparent",
 ] as const;
 
 export const PALETTE_STORAGE_KEY = "komaritheme:palette";
@@ -303,6 +305,42 @@ export const STATUS_BAR_PRESETS: readonly StatusBarPreset[] = [
     id: "aurora",
     name: "云雾抹茶 (薄雾绿 · 浓醇抹茶 · 灰绿与警示斜纹)",
     enablePingLossHatch: true,
+    colors: { start: "#b4f475", mid: "#82dd2d", high: "#4f8f1c", end: "#234c0e" },
+    latencyColors: {
+      excellent: "#82dd2d",
+      good: "#68bb1e",
+      moderate: "#4f8f1c",
+      elevated: "#386c14",
+      critical: "#234c0e",
+    },
+    lossColors: {
+      zero: "#82dd2d",
+      loss: "#dce5da",
+      low: "#dce5da",
+      medium: "#dce5da",
+      high: "#dce5da",
+    },
+    metricColors: {
+      cpu: "#82dd2d",
+      memory: "#82dd2d",
+      disk: "#82dd2d",
+      load: "#82dd2d",
+      swap: "#82dd2d",
+      speedIdle: "#82dd2d",
+      speedLow: "#68bb1e",
+      speedHigh: "#4f8f1c",
+      speedMax: "#234c0e",
+      trafficUp: "#82dd2d",
+      trafficDown: "#4f8f1c",
+    },
+  },
+  {
+    id: "transparent",
+    name: "全透明 (云雾抹茶色谱 · 所有面板透明，背景图透出)",
+    enablePingLossHatch: true,
+    // 全透明配色复用云雾抹茶的数据色谱：流量谱、延迟阶梯、丢包色与指标色
+    // 与 aurora 完全一致，只有表面（surface）全部透明，见 tokens.css 的
+    // [data-palette="transparent"] 覆写与 styles/transparent.css。
     colors: { start: "#b4f475", mid: "#82dd2d", high: "#4f8f1c", end: "#234c0e" },
     latencyColors: {
       excellent: "#82dd2d",

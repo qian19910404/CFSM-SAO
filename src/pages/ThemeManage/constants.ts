@@ -58,6 +58,19 @@ export const COLOR_THEME_OPTIONS: ColorThemeOption[] = [
     ],
     badgeClass: "bg-lime-500/15 text-lime-600 dark:text-lime-300 border-lime-500/30",
   },
+  {
+    id: "transparent",
+    label: "全透明",
+    badge: "CLEAR",
+    desc: "所有面板全透明，背景图直接透出；建议搭配深色外观使用",
+    colors: [
+      "rgba(255, 255, 255, 0.08)",
+      "#82dd2d",
+      "#58a021",
+      "#dce5da repeating-linear-gradient(135deg, rgba(100, 125, 95, 0.4) 0, rgba(100, 125, 95, 0.4) 1px, transparent 1px, transparent 2.5px)",
+    ],
+    badgeClass: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-500/30",
+  },
 ];
 
 export const BOOT_EFFECT_OPTIONS: BootEffectOption[] = [

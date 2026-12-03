@@ -420,3 +420,98 @@
   --theme-accent-contrast: #121214;
   --theme-accent-text: #6ee7b7;
 }
+
+/* 5. 全透明 (transparent)
+   所有表面 token 全部透明：页面、卡片、面板、悬浮控件都不再有底色，背景图
+   （后端 appearance 设置 / BACKGROUND_IMAGE 注入的 body 背景图）直接透出。
+   没有底色之后，卡片全靠加粗一档的边框 delineate；文字靠 --text-shadow
+   （浅色外观浅色光晕 / 深色外观深色阴影）压住背景图，见 styles/transparent.css。
+   数据色（进度条、状态色、标签色）与强调色复用云雾抹茶（aurora），不做改动。 */
+:root[data-palette="transparent"],
+[data-palette="transparent"] {
+  --bg-0: transparent;
+  --surface-bg: transparent;
+
+  --surface: transparent;
+  --surface-elev: transparent;
+  --surface-sunken: transparent;
+  /* --surface-card 未在基础 token 里定义（footer 与排序弹窗用
+     var(--surface-card, <白色>) 回退），这里显式给透明，堵住回退白底 */
+  --surface-card: transparent;
+
+  --border: rgba(24, 24, 27, 0.18);
+  --border-subtle: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.3);
+  --hairline: rgba(24, 24, 27, 0.16);
+
+  --fill-secondary: rgba(24, 24, 27, 0.1);
+  --fill-tertiary: rgba(24, 24, 27, 0.06);
+
+  /* 次级/三级文字比常规浅色再深一档：没有底色时，灰字在亮色背景图上更易读 */
+  --text-secondary: #3f3f46;
+  --text-tertiary: #52525b;
+
+  --hover-bg: rgba(24, 24, 27, 0.06);
+
+  --progress-bg: rgba(24, 24, 27, 0.14);
+
+  /* 强调色复用云雾抹茶（浅色） */
+  --theme-accent: #58a021;
+  --theme-accent-hover: #488819;
+  --theme-accent-surface: rgba(130, 221, 45, 0.14);
+  --theme-accent-border: rgba(88, 160, 33, 0.35);
+  --theme-accent-glow: rgba(130, 221, 45, 0.25);
+  --theme-accent-contrast: #ffffff;
+  --theme-accent-text: #3d6e15;
+
+  /* 文字阴影：浅色外观（深色字）配浅色光晕，压住亮色背景图的杂色 */
+  --text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.85), 0 0 16px rgba(255, 255, 255, 0.65);
+  --text-shadow-strong: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.75);
+
+  --canvas-glow: none;
+}
+
+:root[data-appearance="dark"][data-palette="transparent"],
+:root[data-appearance="dark"] [data-palette="transparent"],
+[data-appearance="dark"] [data-palette="transparent"] {
+  --bg-0: transparent;
+  --surface-bg: transparent;
+
+  --surface: transparent;
+  --surface-elev: transparent;
+  --surface-sunken: transparent;
+  --surface-card: transparent;
+
+  --border: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.32);
+  --hairline: rgba(255, 255, 255, 0.16);
+
+  --fill-secondary: rgba(255, 255, 255, 0.1);
+  --fill-tertiary: rgba(255, 255, 255, 0.06);
+
+  /* 全透明 + 深色外观：文字一律拉向纯白，靠多层深色阴影在霓虹壁纸上压住可读性 */
+  --text-primary: #ffffff;
+  --text-secondary: #f4f4f5;
+  --text-tertiary: #e4e4e7;
+
+  --hover-bg: rgba(255, 255, 255, 0.08);
+
+  --progress-bg: rgba(255, 255, 255, 0.14);
+
+  /* 强调色复用云雾抹茶（深色） */
+  --theme-accent: #82dd2d;
+  --theme-accent-hover: #9bf043;
+  --theme-accent-surface: rgba(130, 221, 45, 0.18);
+  --theme-accent-border: rgba(130, 221, 45, 0.45);
+  --theme-accent-glow: rgba(130, 221, 45, 0.35);
+  --theme-accent-contrast: #121214;
+  --theme-accent-text: #b9ff66;
+
+  /* 文字阴影：深色外观（白色字）配三层深色阴影，压住深色背景图的霓虹杂色；
+     小号次级文字压在最亮灯牌上仍偏淡，故阴影比上一版再加重一档，核心层更密 */
+  --text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 4px rgba(0, 0, 0, 0.88), 0 0 16px rgba(0, 0, 0, 0.65);
+  --text-shadow-strong: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.92), 0 0 10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 0, 0, 0.7);
+
+  --canvas-glow: none;
+}

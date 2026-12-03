@@ -57,11 +57,30 @@ export function AppShell() {
   useEffect(() => {
     if (themeSettings.matrixColorTheme) {
       persistPalette(themeSettings.matrixColorTheme);
-      if (typeof document !== "undefined") {
-        document.documentElement.dataset.palette = themeSettings.matrixColorTheme;
-      }
     }
-  }, [themeSettings.matrixColorTheme]);
+    // <html> 上的 data-palette 必须跟实际渲染的 activePalette 一致（URL 参数 /
+    // 后端配置 / 本地缓存三路解析的结果），否则 tokens.css 里
+    // :root[data-palette="transparent"] 的 token 覆写在 ?palette= 预览时不生效。
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.palette = activePalette;
+    }
+  }, [themeSettings.matrixColorTheme, activePalette]);
+
+  // 全透明配色需要知道 body 上是否真的有背景图（后端 appearance 设置 /
+  // BACKGROUND_IMAGE 注入的 body 背景图由 Worker/构建产物写进页面，不经过主题代码）：
+  // 有图 → html[data-backdrop="image"]；无图 → html[data-backdrop="none"]，
+  // transparent.css 在无图时用 body::before 补一道渐变兜底，保证透明卡片可读。
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const updateBackdrop = () => {
+      const image = window.getComputedStyle(document.body).backgroundImage;
+      document.documentElement.dataset.backdrop =
+        image && image !== "none" ? "image" : "none";
+    };
+    updateBackdrop();
+    window.addEventListener("load", updateBackdrop);
+    return () => window.removeEventListener("load", updateBackdrop);
+  }, [activePalette, publicConfig.data?.backgroundImage]);
 
   const cachedMeta = readStoredSiteMetadata();
   const siteName =
